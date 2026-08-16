@@ -1,0 +1,182 @@
+/* globals.css
+ * Tailwind entry point + design tokens, mapped 1:1 from DESIGN.md §1-§6.
+ *
+ * Tailwind v4 is CSS-first: everything inside @theme below both defines a
+ * CSS custom property (e.g. --color-primary-navy) AND generates matching
+ * utility classes (bg-primary-navy, text-primary-navy, border-primary-navy).
+ * This file is therefore the single source of truth for tokens - do not
+ * hardcode a DESIGN.md hex value or px size anywhere else in the codebase.
+ *
+ * Spacing note: DESIGN.md §3's space-1..space-32 scale (4/8/12/16/24/32/48/
+ * 64/96/128px) is already Tailwind's default numeric spacing scale
+ * (p-1..p-32 = that same 4px-based progression). No custom spacing tokens
+ * are defined below - use Tailwind's standard p-*, gap-*, m-* utilities and
+ * they are already on-scale per DESIGN.md's "never use an off-scale value"
+ * rule.
+ */
+
+@import "tailwindcss";
+
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@theme {
+  /* ---- 2.1 Typeface pairing ---- */
+  --font-sans: "Geist Sans", Inter, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---- 1.1 Core color tokens (fixed - client-specified, do not alter) ---- */
+  --color-primary-navy: #001337;
+  --color-deep-navy: #003269;
+  --color-blue: #003f83;
+  --color-cyan: #0e92b5;
+  --color-teal: #3a91a3;
+  --color-gold: #dfaa4e;
+  --color-white: #ffffff;
+  --color-bg-soft: #f5f7fa;
+  --color-text-dark: #0b1117;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  /* ---- 1.2 Derived tones ---- */
+  --color-cyan-hover: #0c7e9e;
+  --color-cyan-tint-10: #e6f4f8;
+  --color-navy-tint-05: #f1f4f8;
+  --color-blue-tint-10: #e5ebf3;
+  --color-gold-tint-15: #fbf3e4;
+  --color-border-dark: #1b2a44;
+  --color-text-on-navy-muted: #8fa3c4;
+  --color-success: #1e8e5a;
+  --color-error: #c0392b;
+
+  /* ---- 5. Radius ---- */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* ---- 6. Shadows (always navy-tinted, never pure black) ---- */
+  --shadow-xs: 0 1px 2px rgba(11, 17, 23, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 19, 55, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 19, 55, 0.1);
+  --shadow-lg: 0 16px 40px rgba(0, 19, 55, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(14, 146, 181, 0.35);
+
+  /* ---- 2.2 Type scale (fluid mobile -> desktop via clamp) ----
+   * clamp(min, preferred, max) chosen so the value hits the documented
+   * mobile size at a 375px viewport and the documented desktop size at a
+   * 1440px viewport. */
+  --text-display: clamp(2.5rem, 1.68rem + 3.65vw, 4.5rem); /* 40 -> 72 */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-h1: clamp(2rem, 1.35rem + 2.85vw, 3.5rem); /* 32 -> 56 */
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(1.625rem, 1.19rem + 1.94vw, 2.5rem); /* 26 -> 40 */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: clamp(1.375rem, 1.2rem + 0.77vw, 1.75rem); /* 22 -> 28 */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: clamp(1.125rem, 1.04rem + 0.36vw, 1.25rem); /* 18 -> 20 */
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+
+  --text-body-lg: clamp(1.125rem, 1.1rem + 0.09vw, 1.1875rem); /* 18 -> 19 */
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem; /* 16 -> 16, static */
+  --text-body--line-height: 1.65;
+
+  --text-body-sm: 0.875rem; /* 14 -> 14, static */
+  --text-body-sm--line-height: 1.6;
+
+  --text-eyebrow: 0.8125rem; /* 13, static */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 600;
+
+  --text-mono: clamp(0.8125rem, 0.79rem + 0.09vw, 0.875rem); /* 13 -> 14 */
+  --text-mono--line-height: 1.4;
+  --text-mono--letter-spacing: 0.01em;
+  --text-mono--font-weight: 500;
+
+  --text-button: 0.9375rem; /* 15, static */
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+
+  /* ---- 4. Breakpoints (match DESIGN.md §4 exactly) ---- */
+  --breakpoint-sm: 0px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* ---- 14. Motion durations ---- */
+  --duration-micro: 150ms;
+  --duration-standard: 300ms;
+  --duration-entrance: 500ms;
+  --duration-hero: 700ms;
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* §15 Focus-visible - never outline:none without a replacement */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  /* §2.3 Never justify body text is enforced per-component, not globally */
+}
+
+@layer utilities {
+  /* §2.3 Max body paragraph measure */
+  .text-measure {
+    max-width: 65ch;
+  }
+}
