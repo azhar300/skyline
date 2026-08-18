@@ -39,7 +39,12 @@ export function Header() {
         )}
       >
         <Container className="flex h-full items-center justify-between">
-          <Logo />
+          <div className="flex min-w-0 items-center">
+            <Logo />
+            <span className="ml-3 truncate text-sm font-semibold tracking-tight text-text-dark lg:hidden">
+              Skyline Global Industries
+            </span>
+          </div>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-8">
